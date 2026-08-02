@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Decision Support System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg py-3">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="#">
+
+                <img src="{{ url_for('static', filename='images/Fuzzy_img.png') }}" class="logo me-3">
+
+                <div>
+                    <h4 class="m-0 text-light">Clinical Decision Support System</h4>
+                    <small class="text-info">Fuzzy Logic Based Early Disease Risk Prediction</small>
+                </div>
+
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="container mt-5">
+
+        <div class="hero text-center p-5 rounded-4">
+
+            <h1 class="display-5 fw-bold">
+
+                <i class="bi bi-heart-pulse-fill"></i>
+
+                Early Disease Risk Prediction
+
+            </h1>
+
+            <p class="lead mt-3">
+
+                Intelligent Clinical Decision Support using
+                <strong>Fuzzy Logic</strong>
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Dashboard Cards -->
+
+    <section class="container mt-5">
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+
+                <div class="dashboard-card text-center">
+
+                    <i class="bi bi-people-fill display-5"></i>
+
+                    <h3>250+</h3>
+
+                    <p>Patients</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="dashboard-card text-center">
+
+                    <i class="bi bi-cpu-fill display-5"></i>
+
+                    <h3>AI</h3>
+
+                    <p>Fuzzy Engine</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="dashboard-card text-center">
+
+                    <i class="bi bi-graph-up-arrow display-5"></i>
+
+                    <h3>95%</h3>
+
+                    <p>Prediction</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="dashboard-card text-center">
+
+                    <i class="bi bi-shield-check display-5"></i>
+
+                    <h3>24/7</h3>
+
+                    <p>Monitoring</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+
+    <section class="container mt-5">
+
+        <div class="row g-4">
+
+            <!-- Patient Form -->
+
+            <div class="col-lg-6">
+
+                <div class="card p-4">
+
+                    <h3 class="mb-4">
+
+                        <i class="bi bi-person-vcard-fill"></i>
+
+                        Patient Details
+
+                    </h3>
+
+                    <div class="mb-3">
+                        <label class="form-label">Age</label>
+                        <input type="number" id="age" class="form-control" placeholder="Enter Age">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Blood Sugar (mg/dL)</label>
+                        <input type="number" id="sugar" class="form-control" placeholder="Enter Blood Sugar">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">BMI</label>
+                        <input type="number" id="bmi" class="form-control" placeholder="Enter BMI">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Blood Pressure</label>
+                        <input type="number" id="bp" class="form-control" placeholder="Enter Blood Pressure">
+                    </div>
+
+                    <button class="btn btn-primary btn-lg w-100" onclick="predictRisk()">
+
+                        <i class="bi bi-heart-pulse"></i>
+
+                        Predict Disease Risk
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Result -->
+
+            <div class="col-lg-6">
+
+                <div class="card p-4">
+
+                    <h3 class="Prediction">
+
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+
+                        Prediction Result
+
+                    </h3>
+
+                    <div id="resultCard" class="mt-4 d-none">
+
+                        <h2 id="riskLevel"></h2>
+
+                        <div class="progress mt-3 mb-4">
+
+                            <div id="riskBar" class="progress-bar" style="width:0%">
+                                0%
+                            </div>
+
+                        </div>
+
+                        <h5 class="risk">
+
+                            Risk Score :
+
+                            <span id="riskScore"></span>
+
+                        </h5>
+
+                        <div class="alert alert-info mt-4">
+
+                            <h5>
+
+                                <i class="bi bi-lightbulb-fill"></i>
+
+                                Medical Suggestion
+
+                            </h5>
+
+                            <p id="suggestion" class="mb-0"></p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="emptyMessage" class="text-center py-5">
+
+                        <i class="bi bi-heart-pulse display-1 text-info"></i>
+
+                        <h5 class="mt-3">
+
+                            Enter patient details and click Predict.
+
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="text-center py-4 mt-5">
+
+        © 2026 Clinical Decision Support System
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

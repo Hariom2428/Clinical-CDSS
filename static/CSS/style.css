@@ -1,0 +1,301 @@
+:root{
+    --background: oklch(19% .026 235);
+    --foreground: oklch(95% .008 220);
+
+    --surface: oklch(23.5% .028 235);
+    --surface-2: oklch(27.5% .03 236);
+
+    --card: oklch(23.5% .028 235);
+
+    --primary: oklch(79% .14 183);
+    --primary-foreground: oklch(19% .03 200);
+
+    --secondary: oklch(30% .03 236);
+    --secondary-foreground: oklch(93% .01 220);
+
+    --border: rgba(255,255,255,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:var(--background);
+
+    color:var(--foreground);
+
+    font-family:Segoe UI, sans-serif;
+
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:var(--surface);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+/* Logo */
+
+.logo{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    border:3px solid var(--primary);
+
+    object-fit:cover;
+
+    background:white;
+
+}
+
+/* Hero */
+
+.hero{
+
+    background:linear-gradient(
+        135deg,
+        var(--surface),
+        var(--surface-2)
+    );
+
+    border:1px solid var(--border);
+
+}
+
+/* Dashboard Cards */
+
+.dashboard-card{
+
+    background:var(--card);
+
+    padding:25px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    border:1px solid var(--border);
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.dashboard-card i{
+
+    color:var(--primary);
+
+}
+
+.dashboard-card h3{
+
+    margin-top:15px;
+
+    color:var(--primary);
+
+}
+
+/* Card */
+
+.card{
+
+    background:var(--card);
+
+    border:none;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+}
+
+/* Inputs */
+
+.form-control{
+
+    background:var(--surface-2);
+
+    color:white;
+
+    border:1px solid var(--border);
+
+    padding:14px;
+
+}
+
+.form-control::placeholder{
+
+    color:#98a6b8;
+
+}
+
+.form-control:focus{
+
+    background:var(--surface-2);
+
+    color:white;
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 15px rgba(90,220,220,.25);
+
+}
+
+/* Labels */
+
+.form-label{
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+/* Button */
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:#06363c;
+
+    border:none;
+
+    font-weight:bold;
+
+    padding:14px;
+
+    border-radius:12px;
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* Progress */
+
+.progress{
+
+    height:28px;
+
+    background:var(--secondary);
+
+    border-radius:30px;
+
+}
+
+.progress-bar{
+
+    font-size:15px;
+
+    font-weight:bold;
+
+}
+
+/* Footer */
+
+footer{
+
+    color:#b6c4d0;
+
+}
+
+/* Alert */
+
+.alert{
+
+    border-radius:15px;
+
+}
+
+/* Animation */
+
+.card,
+.dashboard-card{
+
+    animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.logo{
+
+    width:50px;
+
+    height:50px;
+
+}
+
+.hero h1{
+
+    font-size:30px;
+
+}
+
+.dashboard-card{
+
+    margin-bottom:10px;
+
+}
+
+.card{
+
+    margin-bottom:20px;
+
+}
+
+.mb-4{
+    color: antiquewhite;
+}
+.risk{
+    color: antiquewhite;
+}
+.Prediction{
+    color: antiquewhite;
+}
+
+
+}
